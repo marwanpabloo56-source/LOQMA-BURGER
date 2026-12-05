@@ -42,6 +42,7 @@ export interface RestaurantConfig {
 }
 
 export function assetUrl(path: string): string {
+  if (path.startsWith('data:')) return path;
   const base = import.meta.env.BASE_URL || './';
   const cleanBase = base.endsWith('/') ? base : `${base}/`;
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
