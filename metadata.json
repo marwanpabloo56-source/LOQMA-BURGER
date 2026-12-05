@@ -1,0 +1,6 @@
+{
+  "name": "لقمة برجر | LOQMA BURGER",
+  "description": "موقع الطلب الأونلاين الرسمي لمطعم لقمة برجر — برجر ع الفحم، تشكن كرسبي، سندوتشات، باستا وعروض لقمة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

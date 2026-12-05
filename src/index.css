@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FAF6EE;
+    color: #1C1917;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Night brick storefront texture restricted to the hero cover */
+.night-brick-wall {
+  background-color: #120907;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 22% 10%, rgba(245, 158, 11, 0.19) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 78% 12%, rgba(245, 158, 11, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 60% at 30% 65%, rgba(185, 28, 28, 0.34) 0%, transparent 72%),
+    linear-gradient(335deg, rgba(255, 255, 255, 0.025) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.02) 23px, transparent 23px),
+    linear-gradient(335deg, rgba(0, 0, 0, 0.42) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(0, 0, 0, 0.36) 23px, transparent 23px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 58px 58px, 58px 58px, 58px 58px, 58px 58px;
+  background-position: 0 0, 0 0, 0 0, 0 2px, 4px 35px, 29px 31px, 34px 6px;
+}
+
+/* Subtle horizontal scrollbar hiding for category strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
