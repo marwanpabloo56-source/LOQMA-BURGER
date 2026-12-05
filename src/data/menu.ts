@@ -73,7 +73,7 @@ export const CONFIRMED_ADDONS: AddonOption[] = [];
 const UNCONFIRMED_SIZE_REASON =
   'السعران مقروءان من المنيو ولكن تسمية المقاس (مثل سنجل/دبل أو وسط/كبير) غير مكتوبة في المصدر — معطّل لحين تأكيد المطعم.';
 
-export const MENU_ITEMS: MenuItem[] = [
+const BASE_MENU_ITEMS: MenuItem[] = [
   // 1. عروض لقمة (من البوستر)
   {
     id: 'offer-3-classic',
@@ -750,3 +750,13 @@ export const OWNER_REVIEW_CHECKLIST: ReviewChecklistItem[] = [
     reason: 'يُرجى إضافة ساعات العمل ورسوم التوصيل حسب المنطقة في ملف الإعدادات.',
   },
 ];
+
+import { PHOTOS } from './photos';
+
+const PHOTO_FOR_ITEM: Record<string, string> = {"offer-3-classic": "beef_classic", "beef-loqma-burger": "beef_classic", "beef-onion": "beef_classic", "beef-new": "beef_classic", "beef-hot": "beef_classic", "beef-akeela": "beef_classic", "beef-bacon": "beef_bacon", "beef-mozzarella-sticks": "beef_mozz", "beef-mushroom": "beef_mushroom", "beef-bbq": "beef_bbq", "beef-mini": "mini_burgers", "chicken-mini": "mini_burgers", "chicken-bacon": "chicken_crispy", "chicken-ranch": "chicken_crispy", "chicken-burger": "chicken_crispy", "chicken-crispy-supreme": "chicken_crispy", "chicken-regular": "chicken_crispy", "chicken-vip": "chicken_crispy", "chicken-zinger-fire": "chicken_zinger", "chicken-jalapeno": "chicken_zinger", "offer-3-shish": "shish", "sw-shish-tawook": "shish", "offer-3-kofta": "kofta", "sw-kofta": "kofta", "offer-3-hawawshi": "hawawshi", "sw-hawawshi-plain": "hawawshi", "sw-hawawshi-cheese": "hawawshi", "sw-hawawshi-sausage": "hawawshi", "fries-cheddar": "cheddar_fries", "menu-offer-tawfeer": "combo", "menu-offer-sahab": "combo", "menu-offer-moallem": "combo", "menu-offer-combo": "combo", "menu-offer-wahsh": "combo", "new-mix-cheese-double": "combo", "new-mix-classic-double": "combo", "pasta-negresco": "pasta_white", "pasta-bechamel-meat": "pasta_white", "pasta-cherry": "pasta_white", "pasta-alfredo": "pasta_white", "pasta-chicken-alfredo": "pasta_white", "red-spaghetti-bolognese": "pasta_red", "red-spaghetti-veg": "pasta_red", "red-spaghetti-pane": "pasta_red", "red-spaghetti-plain": "pasta_red", "red-penne-strips-pane": "penne_red", "red-penne-shish": "penne_red", "rice-basmati-strips": "rice_strips", "meal-crispy": "meal_crispy", "meal-zinger": "meal_crispy", "meal-pane": "meal_crispy", "meal-mix-strips-kofta": "meal_crispy", "meal-kofta": "meal_kofta", "meal-mix-kofta-shish": "meal_kofta"};
+
+export const MENU_ITEMS: MenuItem[] = BASE_MENU_ITEMS.map((item) => {
+  if (item.image) return item;
+  const key = PHOTO_FOR_ITEM[item.id] || 'combo';
+  return { ...item, image: PHOTOS[key] };
+});
